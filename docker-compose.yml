@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:15
+    # ... other postgres keys
+
+  n8n:
+    image: n8nio/n8n:1.52.0  # <-- Make sure this line exists and is at the correct indentation
+    platform: "linux/arm64"
+    container_name: n8n
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "5680:5678"
+    # ... and so on
